@@ -397,6 +397,11 @@
       }
 
 
+      .service-detail-inner .service-cta {
+        margin: 1.25rem 0 0;
+        text-align: center;
+      }
+
       .service-detail-inner .pricing-table {
         background: linear-gradient(180deg, #faf7f2 0%, #f5f0e8 100%);
         border-radius: 12px;
@@ -936,9 +941,6 @@
                 <a class="nav-link" href="/index.html#faq">FAQ</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="/index.html#booking">Boek nu</a>
-              </li>
-              <li class="nav-item">
                 <a class="nav-link" href="/index.html#testimonials">Recensies</a>
               </li>
               <li class="nav-item">
@@ -946,6 +948,9 @@
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="/gallery.html">Galerij</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-cta" href="/index.html#booking">Boek nu</a>
               </li>
             </ul>
           </div>
@@ -1078,6 +1083,7 @@
                     </tr>
                   </table>
                 </div>
+                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1113,6 +1119,7 @@
                     </tr>
                   </table>
                 </div>
+                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1151,6 +1158,7 @@
                     </tr>
                   </table>
                 </div>
+                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1191,6 +1199,7 @@
                     </tr>
                   </table>
                 </div>
+                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1230,6 +1239,7 @@
                     </tr>
                   </table>
                 </div>
+                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1265,6 +1275,7 @@
                     </tr>
                   </table>
                 </div>
+                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1292,6 +1303,7 @@
                     </tr>
                   </table>
                 </div>
+                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1331,6 +1343,7 @@
                     </tr>
                   </table>
                 </div>
+                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1368,6 +1381,7 @@
                     </tr>
                   </table>
                 </div>
+                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1405,6 +1419,7 @@
                     </tr>
                   </table>
                 </div>
+                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
               </div>
             </details>
           </div>
@@ -1536,6 +1551,34 @@
         </div>
       </section>
 
+      <!-- Testimonials Section -->
+      <section aria-labelledby="testimonials-heading" class="testimonials-section" id="testimonials">
+        <div class="container">
+          <h2 class="section-title" id="testimonials-heading">Ervaringen van Onze Klanten</h2>
+
+          <!-- Aggregate Review Summary (dynamically populated) -->
+          <div id="review-summary"></div>
+
+          <!-- Google Reviews Container (dynamically populated) -->
+          <div class="row" id="google-reviews">
+            <noscript>
+              <div class="col-12 text-center">
+                <p class="text-muted">JavaScript is vereist om recensies te laden.</p>
+              </div>
+            </noscript>
+          </div>
+
+          <!-- Link to Google Reviews -->
+          <div class="text-center">
+            <a class="google-link" href="https://search.google.com/local/reviews?placeid=ChIJayy_TwM1xEcRGWhh99q1o48" id="google-reviews-link" rel="noopener" target="_blank"> 📝 Bekijk alle recensies op Google<span class="visually-hidden"> (opent in nieuw venster)</span> </a>
+          </div>
+
+          <div class="text-center mt-5">
+            <img alt="Behandelkamer van Pesila Thai Massage in Rotterdam" class="gallery" loading="lazy" src="images/gallery/room1.jpg" />
+          </div>
+        </div>
+      </section>
+
       <!-- Booking Section -->
       <section aria-labelledby="booking-heading" class="booking-section" id="booking">
         <div class="container">
@@ -1583,7 +1626,8 @@
           <p class="text-center mt-5">Als je vragen hebt, vul dan het formulier in en wij nemen zo snel mogelijk contact met je op.</p>
           <div class="text-center mb-3" id="form-instructions" style="font-size: 0.95rem; color: #555"><strong>Let op:</strong> Vul minimaal je e-mailadres of telefoonnummer in, zodat we contact met je kunnen opnemen.</div>
           <form action="https://formsubmit.co/df50c71d97c0a3fa7a5952d3850057c8" aria-describedby="form-instructions" id="bookingForm" method="POST" novalidate>
-            <input name="_redirect" type="hidden" value="https://www.pesila.nl/" />
+            <input name="_redirect" type="hidden" value="https://www.pesila.nl/bedankt.html" />
+            <input aria-hidden="true" autocomplete="off" name="_honey" style="display: none" tabindex="-1" type="text" />
             <input name="_subject" type="hidden" value="Nieuwe afspraak - Pesila Thai Massage" />
             <div class="row">
               <div class="col-md-6 mb-3">
@@ -1645,34 +1689,6 @@
           </div>
           <div class="map">
             <iframe allowfullscreen="" loading="lazy" src="https://www.google.com/maps?q=Pesila+Schiedamseweg+17A,+Rotterdam,+Netherlands&output=embed" title="Locatie van Pesila Thai Massage op Google Maps"></iframe>
-          </div>
-        </div>
-      </section>
-
-      <!-- Testimonials Section -->
-      <section aria-labelledby="testimonials-heading" class="testimonials-section" id="testimonials">
-        <div class="container">
-          <h2 class="section-title" id="testimonials-heading">Ervaringen van Onze Klanten</h2>
-
-          <!-- Aggregate Review Summary (dynamically populated) -->
-          <div id="review-summary"></div>
-
-          <!-- Google Reviews Container (dynamically populated) -->
-          <div class="row" id="google-reviews">
-            <noscript>
-              <div class="col-12 text-center">
-                <p class="text-muted">JavaScript is vereist om recensies te laden.</p>
-              </div>
-            </noscript>
-          </div>
-
-          <!-- Link to Google Reviews -->
-          <div class="text-center">
-            <a class="google-link" href="https://search.google.com/local/reviews?placeid=ChIJayy_TwM1xEcRGWhh99q1o48" id="google-reviews-link" rel="noopener" target="_blank"> 📝 Bekijk alle recensies op Google<span class="visually-hidden"> (opent in nieuw venster)</span> </a>
-          </div>
-
-          <div class="text-center mt-5">
-            <img alt="Behandelkamer van Pesila Thai Massage in Rotterdam" class="gallery" loading="lazy" src="images/gallery/room1.jpg" />
           </div>
         </div>
       </section>
@@ -1780,6 +1796,9 @@
         </div>
       </div>
     </footer>
+
+    <!-- Sticky booking button (mobile only) -->
+    <a class="mobile-book-bar" href="/index.html#booking">Boek nu</a>
 
     <!-- WhatsApp Floating Button -->
     <!-- <a
@@ -1943,6 +1962,17 @@
             { rootMargin: "-100px 0px -85% 0px" },
           );
           sections.forEach((section) => observer.observe(section));
+        };
+
+        // ==================== Mobile Booking Bar ====================
+        const initMobileBookBar = () => {
+          const bar = document.querySelector(".mobile-book-bar");
+          const booking = document.getElementById("booking");
+          if (!bar || !booking || !("IntersectionObserver" in window)) return;
+
+          new IntersectionObserver((entries) => {
+            bar.classList.toggle("is-hidden", entries[0].isIntersecting);
+          }).observe(booking);
         };
 
         // ==================== Service Cards ====================
@@ -2221,6 +2251,7 @@
           initFormValidation();
           initNavigation();
           initServiceCards();
+          initMobileBookBar();
           initGiftConfetti();
 
           if (document.readyState === "loading") {
