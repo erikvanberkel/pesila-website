@@ -33,19 +33,23 @@ jobs:
           GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
         run: python3 scripts/build_reviews.py
 
-      - name: Inject API key
-        run: |
-          sed -i 's/__GOOGLE_MAPS_API_KEY__/${{ secrets.GOOGLE_MAPS_API_KEY }}/g' index.html
+      # Copies only the files the site needs to _site/ and fills in the API
+      # key, cache-busting version, sitemap dates and copyright year.
+      - name: Assemble site
+        env:
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+        run: SITE_VERSION=$(git rev-parse --short HEAD) python3 scripts/build_site.py
 
-      - name: Cache-bust assets
+      # Bootstrap is ~230 KB; the pages use about a tenth of it. If this step
+      # fails the full stylesheet is published instead.
+      - name: Remove unused Bootstrap CSS
+        working-directory: _site/css
         run: |
-          VERSION=$(git rev-parse --short HEAD)
-          sed -i "s|__VERSION__|${VERSION}|g" *.html */index.html
-
-      - name: Update sitemap dates
-        run: |
-          TODAY=$(date -u +%Y-%m-%d)
-          sed -i "s|<lastmod>[0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}</lastmod>|<lastmod>${TODAY}</lastmod>|g" sitemap.xml
+          npx --yes purgecss@6.0.0 \
+            --css bootstrap.min.css \
+            --content "../**/*.html" "../js/*.js" \
+            --output . \
+            || echo "::warning::PurgeCSS failed; publishing the full Bootstrap stylesheet"
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -53,7 +57,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
   deploy:
     environment:

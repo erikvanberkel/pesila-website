@@ -8,3 +8,5 @@
 # Tool artifacts
 .superpowers/
 docs/superpowers/
+# Build output (scripts/build_site.py)
+_site/

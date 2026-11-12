@@ -15,6 +15,9 @@ python -m http.server 8000    # or: npx http-server
 # Deploy (via GitHub Actions)
 git push origin master        # Triggers workflow, injects secrets, deploys
 
+# Preview exactly what gets deployed (output in _site/, not committed)
+python scripts/build_site.py
+
 # Regenerate the massage landing pages after editing a service card
 python scripts/build_service_pages.py
 
@@ -32,7 +35,9 @@ npx prettier --write .        # Uses .editorconfig
 - `scripts/build_reviews.py` - Deploy-time step that bakes Google reviews into `index.html`; on failure the page loads them in the browser instead
 
 ### Key Files
-- `css/main.css` - Global styles with CSS variables (theming)
+- `css/main.css` - All styles: global rules with CSS variables (theming), homepage styles at the end
+- `css/bootstrap.min.css` - Full Bootstrap; the deploy strips unused rules with PurgeCSS, so any Bootstrap class used in the HTML keeps working
+- `scripts/build_site.py` - Copies only the publishable files to `_site/` and fills in API key, cache-busting version, sitemap dates and copyright year. New top-level asset folders or root files must be added there to be published
 - `images/services/*.avif` - Service images (10 services)
 - `images/gallery/w{320,640,1280,1920}/` - Responsive gallery images
 
@@ -45,7 +50,7 @@ npx prettier --write .        # Uses .editorconfig
 --text-color: #333;
 ```
 
-### JavaScript Structure (inline in index.html)
+### JavaScript Structure (inline in index.html; cookie consent in `js/consent.js`)
 ```javascript
 CONFIG = { vacation, google, validation }  // Centralized constants
 handleVacationNotices()   // Date-based visibility
