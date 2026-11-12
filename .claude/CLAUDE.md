@@ -15,6 +15,9 @@ python -m http.server 8000    # or: npx http-server
 # Deploy (via GitHub Actions)
 git push origin master        # Triggers workflow, injects secrets, deploys
 
+# Regenerate the massage landing pages after editing a service card
+python scripts/build_service_pages.py
+
 # Code formatting
 npx prettier --write .        # Uses .editorconfig
 ```
@@ -24,7 +27,9 @@ npx prettier --write .        # Uses .editorconfig
 ### Single-Page Pattern with SEO Redirects
 - `index.html` - Main SPA with all content (anchor navigation)
 - `gallery.html` - Photo gallery with modal viewer
-- `*/index.html` subdirectories - Meta refresh redirects to preserve old URLs
+- `<massage>/index.html` (10 directories) - Landing page per massage, **generated** from the service cards in `index.html` by `scripts/build_service_pages.py`. Never edit these by hand: change the card in `index.html` and re-run the script (the deploy workflow runs it too)
+- `about/`, `contact/`, `service/`, `boeken/` - Meta refresh redirects to preserve old URLs
+- `scripts/build_reviews.py` - Deploy-time step that bakes Google reviews into `index.html`; on failure the page loads them in the browser instead
 
 ### Key Files
 - `css/main.css` - Global styles with CSS variables (theming)

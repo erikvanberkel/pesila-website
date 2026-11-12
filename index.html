@@ -26,14 +26,14 @@
     <meta content="https://www.pesila.nl" property="og:url" />
     <meta content="Pesila Thai Massage" property="og:site_name" />
     <meta content="website" property="og:type" />
-    <meta content="https://www.pesila.nl/images/logo-color-512.png" property="og:image" />
-    <meta content="512" property="og:image:width" />
-    <meta content="512" property="og:image:height" />
-    <meta content="Pesila Thai Massage Logo" property="og:image:alt" />
+    <meta content="https://www.pesila.nl/images/og-image.jpg" property="og:image" />
+    <meta content="1200" property="og:image:width" />
+    <meta content="630" property="og:image:height" />
+    <meta content="Wachtruimte van Pesila Thai Massage in Rotterdam" property="og:image:alt" />
     <meta content="summary_large_image" name="twitter:card" />
     <meta content="Pesila Thai Massage Rotterdam - Authentieke Thaise Wellness" name="twitter:title" />
     <meta content="Ervaar traditionele Thaise massages bij Pesila in Rotterdam. Boek nu voor ontspanning en herstel op Schiedamseweg 17A!" name="twitter:description" />
-    <meta content="https://www.pesila.nl/images/logo-color-512.png" name="twitter:image" />
+    <meta content="https://www.pesila.nl/images/og-image.jpg" name="twitter:image" />
     <style>
       a#wahanda-online-booking-widget {
         background: linear-gradient(135deg, #6b4e31 0%, #5a4128 100%);
@@ -398,8 +398,11 @@
 
 
       .service-detail-inner .service-cta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
         margin: 1.25rem 0 0;
-        text-align: center;
       }
 
       .service-detail-inner .pricing-table {
@@ -650,7 +653,8 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
+        "@type": "HealthAndBeautyBusiness",
+        "@id": "https://www.pesila.nl/#business",
         "name": "Pesila Thai Massage",
         "address": {
           "@type": "PostalAddress",
@@ -675,7 +679,9 @@
             "closes": "21:00"
           }
         ],
-        "image": "https://www.pesila.nl/images/logo-color-512.png",
+        "image": "https://www.pesila.nl/images/og-image.jpg",
+        "logo": "https://www.pesila.nl/images/logo-color-512.png",
+        "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJayy_TwM1xEcRGWhh99q1o48",
         "description": "Authentieke Thaise massages in Rotterdam voor ontspanning en herstel bij Pesila Thai Massage op Schiedamseweg 17A.",
         "priceRange": "€45-€260",
         "award": "Treatwell Top Rated 2026",
@@ -695,6 +701,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Traditionele Thaise Massage",
+                "url": "https://www.pesila.nl/traditionele-thaise-massage/",
                 "description": "Authentieke Thaise massage met drukpunten en stretchtechnieken voor ontspanning en balans."
               },
               "price": "45",
@@ -705,6 +712,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Aroma-oliemassage",
+                "url": "https://www.pesila.nl/aroma-oliemassage/",
                 "description": "Ontspannende massage met etherische oliën die inwerken op het zenuwstelsel."
               },
               "price": "80",
@@ -715,6 +723,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Voetreflexmassage",
+                "url": "https://www.pesila.nl/voetenmassage/",
                 "description": "Thaise voetreflexmassage waarbij drukpunten op de voetzolen worden gestimuleerd."
               },
               "price": "45",
@@ -725,6 +734,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Nek-schouder-hoofdmassage",
+                "url": "https://www.pesila.nl/nek-schouder-hoofdmassage/",
                 "description": "Gerichte massage voor nek, schouders en hoofd tegen spanning en stijfheid."
               },
               "price": "45",
@@ -735,6 +745,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Hot Stone Massage",
+                "url": "https://www.pesila.nl/hotstone-massage/",
                 "description": "Massage met verwarmde basaltstenen voor diepe spierontspanning."
               },
               "price": "80",
@@ -745,6 +756,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Duo-massage",
+                "url": "https://www.pesila.nl/duo-massage/",
                 "description": "Samen genieten van een massage voor koppels of vrienden."
               },
               "price": "135",
@@ -755,6 +767,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Zwangerschapsmassage",
+                "url": "https://www.pesila.nl/zwangerschapmassage/",
                 "description": "Zachte massage met Thaise invloeden voor aanstaande moeders."
               },
               "price": "70",
@@ -765,6 +778,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Sportmassage",
+                "url": "https://www.pesila.nl/sportmassage/",
                 "description": "Krachtige massage gericht op herstel en verbetering van sportprestaties."
               },
               "price": "70",
@@ -775,6 +789,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Deep Tissue Massage",
+                "url": "https://www.pesila.nl/deep-tissue/",
                 "description": "Diepe weefselmassage met langzame technieken voor langdurige spanning."
               },
               "price": "70",
@@ -785,6 +800,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Kruidenstempelmassage",
+                "url": "https://www.pesila.nl/kruidenstempelmassage/",
                 "description": "Massage met verwarmde kruidenstempels voor diepe ontspanning en genezing."
               },
               "price": "80",
@@ -878,32 +894,6 @@
               "@type": "Answer",
               "text": "Je hoeft niets speciaals mee te nemen. Wij bieden alles wat nodig is voor je behandeling. Draag bij voorkeur comfortabele kleding, vooral bij een traditionele Thaise massage. Kom op tijd zodat je rustig kunt aankomen."
             }
-          }
-        ]
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.pesila.nl/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Massages",
-            "item": "https://www.pesila.nl/#services"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Boek nu",
-            "item": "https://www.pesila.nl/#booking"
           }
         ]
       }
@@ -1083,7 +1073,10 @@
                     </tr>
                   </table>
                 </div>
-                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
+                <p class="service-cta">
+                  <a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a>
+                  <a class="link-primary" href="/traditionele-thaise-massage/">Meer over deze massage<span class="visually-hidden">: Traditionele Thaise Massage</span></a>
+                </p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1119,7 +1112,10 @@
                     </tr>
                   </table>
                 </div>
-                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
+                <p class="service-cta">
+                  <a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a>
+                  <a class="link-primary" href="/aroma-oliemassage/">Meer over deze massage<span class="visually-hidden">: Aroma-oliemassage</span></a>
+                </p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1158,7 +1154,10 @@
                     </tr>
                   </table>
                 </div>
-                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
+                <p class="service-cta">
+                  <a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a>
+                  <a class="link-primary" href="/voetenmassage/">Meer over deze massage<span class="visually-hidden">: Voetreflexmassage</span></a>
+                </p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1199,7 +1198,10 @@
                     </tr>
                   </table>
                 </div>
-                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
+                <p class="service-cta">
+                  <a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a>
+                  <a class="link-primary" href="/nek-schouder-hoofdmassage/">Meer over deze massage<span class="visually-hidden">: Nek-schouder-hoofdmassage</span></a>
+                </p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1239,7 +1241,10 @@
                     </tr>
                   </table>
                 </div>
-                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
+                <p class="service-cta">
+                  <a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a>
+                  <a class="link-primary" href="/hotstone-massage/">Meer over deze massage<span class="visually-hidden">: Hot Stone Massage</span></a>
+                </p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1275,7 +1280,10 @@
                     </tr>
                   </table>
                 </div>
-                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
+                <p class="service-cta">
+                  <a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a>
+                  <a class="link-primary" href="/duo-massage/">Meer over deze massage<span class="visually-hidden">: Duo-massage</span></a>
+                </p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1303,7 +1311,10 @@
                     </tr>
                   </table>
                 </div>
-                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
+                <p class="service-cta">
+                  <a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a>
+                  <a class="link-primary" href="/zwangerschapmassage/">Meer over deze massage<span class="visually-hidden">: Zwangerschapsmassage</span></a>
+                </p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1343,7 +1354,10 @@
                     </tr>
                   </table>
                 </div>
-                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
+                <p class="service-cta">
+                  <a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a>
+                  <a class="link-primary" href="/sportmassage/">Meer over deze massage<span class="visually-hidden">: Sportmassage</span></a>
+                </p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1381,7 +1395,10 @@
                     </tr>
                   </table>
                 </div>
-                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
+                <p class="service-cta">
+                  <a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a>
+                  <a class="link-primary" href="/deep-tissue/">Meer over deze massage<span class="visually-hidden">: Deep Tissue Massage</span></a>
+                </p>
               </div>
             </details>
             <details class="service-card" name="service-card">
@@ -1419,7 +1436,10 @@
                     </tr>
                   </table>
                 </div>
-                <p class="service-cta"><a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a></p>
+                <p class="service-cta">
+                  <a class="btn btn-primary btn-custom" href="#booking">Boek deze massage</a>
+                  <a class="link-primary" href="/kruidenstempelmassage/">Meer over deze massage<span class="visually-hidden">: Kruidenstempelmassage</span></a>
+                </p>
               </div>
             </details>
           </div>
@@ -2172,6 +2192,9 @@
           },
 
           init() {
+            // Reviews baked in at deploy time (scripts/build_reviews.py)
+            if (document.getElementById("google-reviews")?.dataset.static) return;
+
             if (this.hasFreshCache()) {
               this.run();
               return;

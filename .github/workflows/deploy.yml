@@ -5,6 +5,9 @@ on:
     branches:
       - master
   workflow_dispatch:
+  schedule:
+    # Weekly rebuild so the baked-in Google reviews stay fresh (Mondays 05:00 UTC)
+    - cron: "0 5 * * 1"
 
 permissions:
   contents: read
@@ -22,6 +25,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Generate massage pages from index.html
+        run: python3 scripts/build_service_pages.py
+
+      - name: Bake Google reviews into index.html
+        env:
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+        run: python3 scripts/build_reviews.py
+
       - name: Inject API key
         run: |
           sed -i 's/__GOOGLE_MAPS_API_KEY__/${{ secrets.GOOGLE_MAPS_API_KEY }}/g' index.html
@@ -29,7 +40,7 @@ jobs:
       - name: Cache-bust assets
         run: |
           VERSION=$(git rev-parse --short HEAD)
-          sed -i "s|__VERSION__|${VERSION}|g" index.html gallery.html privacy.html bedankt.html
+          sed -i "s|__VERSION__|${VERSION}|g" *.html */index.html
 
       - name: Update sitemap dates
         run: |

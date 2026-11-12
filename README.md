@@ -34,7 +34,8 @@ pesila-website/
 ├── images/
 │   ├── services/*.avif     # Service images (10 services)
 │   └── gallery/w{320,640,1280,1920}/  # Responsive gallery images
-└── [service-name]/         # SEO redirect pages (meta refresh → index.html#section)
+├── scripts/                # build_service_pages.py, build_reviews.py (run on deploy)
+└── [service-name]/         # Landing page per massage, generated from index.html
     └── index.html
 ```
 
