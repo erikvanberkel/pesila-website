@@ -4,17 +4,6 @@
     <meta charset="UTF-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="images/hero/ladies-768.avif 768w, images/hero/ladies-1280.avif 1280w, images/hero/ladies-1920.avif 1920w" imagesizes="100vw" />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-69BZRSS6JF"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-
-      gtag("js", new Date());
-      gtag("config", "G-69BZRSS6JF");
-    </script>
     <title>Pesila Thai Massage Rotterdam | Authentieke Thaise Massage</title>
     <meta content="Ontspan met authentieke Thaise massages bij Pesila Thai Massage in Rotterdam. Boek nu voor traditionele, aroma-olie, of sportmassages op Schiedamseweg 17A!" name="description" />
     <meta content="Thaise massage Rotterdam, Pesila Thai Massage, traditionele Thaise massage, aroma-oliemassage, voetreflexmassage, nek-schouder-massage, hot stone massage, duo-massage, zwangerschapsmassage, sportmassage, deep tissue massage, kruidenstempelmassage, massage Rotterdam" name="keywords" />
@@ -28,6 +17,7 @@
     <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link href="css/bootstrap.min.css?v=__VERSION__" rel="stylesheet" />
     <link href="css/main.css?v=__VERSION__" rel="stylesheet" />
+    <script defer src="js/consent.js?v=__VERSION__"></script>
     <link href="images/icon.png" rel="icon" type="image/png" />
     <link href="https://www.pesila.nl" rel="canonical" />
     <meta content="Pesila Thai Massage Rotterdam - Authentieke Thaise Wellness" property="og:title" />
@@ -283,7 +273,6 @@
         background: linear-gradient(180deg, #ffffff 0%, #faf7f2 100%);
         box-shadow: 0 4px 20px rgba(96, 68, 41, 0.08);
         overflow: hidden;
-        cursor: pointer;
         transition: box-shadow 0.3s ease;
         position: relative;
         scroll-margin-top: 5rem;
@@ -293,33 +282,33 @@
         box-shadow: 0 8px 30px rgba(96, 68, 41, 0.12);
       }
 
-      .service-card:focus {
-        outline: 3px solid #c9a961;
-        outline-offset: 2px;
+      /* Collapsed summary row: thumb | title + subtitle | chevron */
+      .service-summary {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        column-gap: 1rem;
+        align-items: center;
+        padding: 1rem 1.25rem;
+        cursor: pointer;
+        list-style: none;
       }
 
-      /* Collapsed summary row */
-      .service-summary {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding: 1rem 1.25rem;
+      .service-summary::-webkit-details-marker {
+        display: none;
       }
 
       .service-thumb {
-        flex: 0 0 72px;
+        grid-column: 1;
+        grid-row: 1 / span 2;
         width: 72px;
         height: 72px;
         border-radius: 12px;
         object-fit: cover;
       }
 
-      .service-info {
-        flex: 1;
-        min-width: 0;
-      }
-
-      .service-info h3 {
+      .service-summary h3 {
+        grid-column: 2;
+        align-self: end;
         font-family: "Playfair Display", serif;
         font-size: 1.1rem;
         font-weight: 500;
@@ -327,30 +316,24 @@
         margin: 0;
       }
 
-      .service-info .service-subtitle {
+      .service-summary .service-subtitle {
+        grid-column: 2;
+        align-self: start;
         font-size: 0.8rem;
         color: #8b6f47;
         margin-top: 0.15rem;
       }
 
-      .service-pills {
-        flex: 0 0 auto;
-        display: flex;
-        gap: 0.4rem;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        max-width: 240px;
-      }
-
       .service-chevron {
-        flex: 0 0 auto;
+        grid-column: 3;
+        grid-row: 1 / span 2;
         color: #c9a961;
         font-size: 1.4rem;
         transition: transform 0.3s ease;
         line-height: 1;
       }
 
-      .service-card[aria-expanded="true"] .service-chevron {
+      .service-card[open] .service-chevron {
         transform: rotate(90deg);
       }
 
@@ -368,25 +351,31 @@
         margin-left: 0.5rem;
       }
 
-      /* Expanded detail area - grid row transition for content-based height */
-      .service-detail {
-        display: grid;
-        grid-template-rows: 0fr;
-        transition: grid-template-rows 0.5s ease;
+      /* Expanded detail area - native <details>; height animates where supported */
+      .service-list {
+        interpolate-size: allow-keywords;
       }
 
-      .service-card[aria-expanded="true"] .service-detail {
-        grid-template-rows: 1fr;
+      .service-card::details-content {
+        height: 0;
+        overflow: hidden;
+        transition:
+          height 0.5s ease,
+          content-visibility 0.5s allow-discrete;
+      }
+
+      .service-card[open]::details-content {
+        height: auto;
+      }
+
+      @starting-style {
+        .service-card[open]::details-content {
+          height: 0;
+        }
       }
 
       .service-detail-inner {
-        overflow: hidden;
-        min-height: 0;
-        padding: 0 1.25rem;
-      }
-
-      .service-card[aria-expanded="true"] .service-detail-inner {
-        padding-bottom: 1.25rem;
+        padding: 0 1.25rem 1.25rem;
         border-top: 1px solid rgba(201, 169, 97, 0.1);
       }
 
@@ -620,26 +609,13 @@
           padding: 0.4rem 1rem;
         }
 
-        .service-summary {
-          flex-wrap: wrap;
-        }
-
         .service-thumb {
-          flex: 0 0 56px;
           width: 56px;
           height: 56px;
         }
 
-        .service-info h3 {
+        .service-summary h3 {
           font-size: 1rem;
-        }
-
-        .service-pills {
-          flex-basis: 100%;
-          justify-content: flex-start;
-          max-width: none;
-          padding-left: calc(56px + 1rem);
-          margin-top: 0.25rem;
         }
 
         .service-detail-inner img {
@@ -696,7 +672,7 @@
         ],
         "image": "https://www.pesila.nl/images/logo-color-512.png",
         "description": "Authentieke Thaise massages in Rotterdam voor ontspanning en herstel bij Pesila Thai Massage op Schiedamseweg 17A.",
-        "priceRange": "€40-€220",
+        "priceRange": "€45-€260",
         "award": "Treatwell Top Rated 2026",
         "aggregateRating": {
           "@type": "AggregateRating",
@@ -716,7 +692,7 @@
                 "name": "Traditionele Thaise Massage",
                 "description": "Authentieke Thaise massage met drukpunten en stretchtechnieken voor ontspanning en balans."
               },
-              "price": "40",
+              "price": "45",
               "priceCurrency": "EUR"
             },
             {
@@ -726,7 +702,7 @@
                 "name": "Aroma-oliemassage",
                 "description": "Ontspannende massage met etherische oliën die inwerken op het zenuwstelsel."
               },
-              "price": "75",
+              "price": "80",
               "priceCurrency": "EUR"
             },
             {
@@ -736,7 +712,7 @@
                 "name": "Voetreflexmassage",
                 "description": "Thaise voetreflexmassage waarbij drukpunten op de voetzolen worden gestimuleerd."
               },
-              "price": "40",
+              "price": "45",
               "priceCurrency": "EUR"
             },
             {
@@ -746,7 +722,7 @@
                 "name": "Nek-schouder-hoofdmassage",
                 "description": "Gerichte massage voor nek, schouders en hoofd tegen spanning en stijfheid."
               },
-              "price": "40",
+              "price": "45",
               "priceCurrency": "EUR"
             },
             {
@@ -756,7 +732,7 @@
                 "name": "Hot Stone Massage",
                 "description": "Massage met verwarmde basaltstenen voor diepe spierontspanning."
               },
-              "price": "75",
+              "price": "80",
               "priceCurrency": "EUR"
             },
             {
@@ -766,7 +742,7 @@
                 "name": "Duo-massage",
                 "description": "Samen genieten van een massage voor koppels of vrienden."
               },
-              "price": "125",
+              "price": "135",
               "priceCurrency": "EUR"
             },
             {
@@ -776,7 +752,7 @@
                 "name": "Zwangerschapsmassage",
                 "description": "Zachte massage met Thaise invloeden voor aanstaande moeders."
               },
-              "price": "65",
+              "price": "70",
               "priceCurrency": "EUR"
             },
             {
@@ -786,7 +762,7 @@
                 "name": "Sportmassage",
                 "description": "Krachtige massage gericht op herstel en verbetering van sportprestaties."
               },
-              "price": "65",
+              "price": "70",
               "priceCurrency": "EUR"
             },
             {
@@ -796,7 +772,7 @@
                 "name": "Deep Tissue Massage",
                 "description": "Diepe weefselmassage met langzame technieken voor langdurige spanning."
               },
-              "price": "65",
+              "price": "70",
               "priceCurrency": "EUR"
             },
             {
@@ -806,7 +782,7 @@
                 "name": "Kruidenstempelmassage",
                 "description": "Massage met verwarmde kruidenstempels voor diepe ontspanning en genezing."
               },
-              "price": "75",
+              "price": "80",
               "priceCurrency": "EUR"
             }
           ]
@@ -863,7 +839,7 @@
             "name": "Hoeveel kost een massage bij Pesila?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Onze prijzen beginnen vanaf €40 voor een 30-minuten massage. Een sessie van 60 minuten kost vanaf €65, en 90 minuten vanaf €95. Duo-massages starten vanaf €125 voor 60 minuten."
+              "text": "Onze prijzen beginnen vanaf €45 voor een 30-minuten massage. Een sessie van 60 minuten kost vanaf €70, en 90 minuten vanaf €105. Duo-massages starten vanaf €135 voor 60 minuten."
             }
           },
           {
@@ -969,7 +945,7 @@
                 <a class="nav-link" href="/index.html#contact">Contact</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="/gallery.html">Gallerij</a>
+                <a class="nav-link" href="/gallery.html">Galerij</a>
               </li>
             </ul>
           </div>
@@ -1003,7 +979,7 @@
           <p>Ontspan en herstel met traditionele Thaise massages bij Pesila Thai Massage op Schiedamseweg 17A, Rotterdam.</p>
           <p><a class="btn btn-primary btn-custom" href="#booking">Boek nu jouw massage</a></p>
           <small class="small mb-4">✓ Professionele therapeutische massage</small>
-          <span class="hero-vacation-notice">🌴 VAKANTIE: Gesloten van 18 t/m 26 juli 2026</span>
+          <span class="hero-vacation-notice" hidden>🌴 VAKANTIE: Gesloten van 18 t/m 26 juli 2026</span>
         </div>
         <!-- Treatwell-onderscheiding: stopt na ca. 4 seconden; stilstaand bij prefers-reduced-motion -->
         <a class="hero-award" href="#booking">
@@ -1031,11 +1007,11 @@
           <p class="text-center">Plan je bezoek aan Pesila Thai Massage op een tijd die jou uitkomt.</p>
 
           <!-- Vacation Notice -->
-          <div class="alert alert-info vacation-alert" role="alert" aria-live="polite" style="max-width: 800px; margin: 1.5rem auto; border-radius: 10px; border-left: 4px solid #0c5460;">
+          <div class="alert alert-info vacation-alert" hidden role="alert" aria-live="polite" style="max-width: 800px; margin: 1.5rem auto; border-radius: 10px; border-left: 4px solid #0c5460;">
             <h4 class="alert-heading" style="margin-bottom: 0.75rem;">🌴 Vakantie - Tijdelijk gesloten</h4>
             <p style="margin-bottom: 0.5rem;"><strong>Wij zijn gesloten van 18 t/m 26 juli 2026</strong></p>
             <p style="margin-bottom: 0.5rem;">We genieten van een welverdiende vakantie en zijn weer terug op 27 juli 2026.</p>
-            <p style="margin-bottom: 0;">Bedankt voor uw begrip en tot snel!</p>
+            <p style="margin-bottom: 0;">Bedankt voor je begrip en tot snel!</p>
           </div>
 
           <div class="card">
@@ -1068,409 +1044,369 @@
           <h2 class="section-title" id="services-heading">Massages & Prijzen</h2>
           <p class="text-center">Kies uit ons brede aanbod van traditionele en moderne massages, afgestemd op jouw behoeften.</p>
           <div class="service-list">
-            <article aria-expanded="false" aria-labelledby="traditional-massage" class="service-card" tabindex="0">
-              <div class="service-summary">
+            <details class="service-card" name="service-card">
+              <summary class="service-summary">
                 <img alt="Traditionele Thaise massage bij Pesila" class="service-thumb" loading="lazy" width="72" height="72" src="images/services/traditioneel-thumb.avif" />
-                <div class="service-info">
-                  <h3 id="traditional-massage">Traditionele Thaise Massage <span class="badge-popular">Meest gekozen</span></h3>
-                  <div class="service-subtitle">Vanaf € 45,- · 30–120 min</div>
-                </div>
+                <h3 id="traditional-massage">Traditionele Thaise Massage <span class="badge-popular">Meest gekozen</span></h3>
+                <span class="service-subtitle">Vanaf € 45,- · 30–120 min</span>
                 <span class="service-chevron" aria-hidden="true">›</span>
-              </div>
-              <div class="service-detail">
-                <div class="service-detail-inner">
-                  <img alt="Traditionele Thaise massage bij Pesila" loading="lazy" src="images/services/traditioneel.avif" />
-                  <p>De Traditionele Thaise massage, ook wel nuat phaen boran (Thai: นวดแผนโบราณ, "antieke massage stijl") genoemd, is een van de oudste genezingsmethoden ter wereld. In de Thaise cultuur werd ziekte beschouwd als een onbalans in lichaam of geest, en mensen zochten hulp in lokale tempels. Daar werden zij behandeld volgens de vier pijlers van de traditionele geneeskunde: spirituele begeleiding, voeding, kruiden en massage.</p>
-                  <div class="pricing-table">
-                    <table aria-label="Prijzen voor traditionele Thaise massage">
-                      <tr>
-                        <th scope="col">Duur</th>
-                        <th scope="col">Prijs</th>
-                      </tr>
-                      <tr>
-                        <td>30 min.</td>
-                        <td>€ 45,-</td>
-                      </tr>
-                      <tr>
-                        <td>60 min.</td>
-                        <td>€ 70,-</td>
-                      </tr>
-                      <tr>
-                        <td>90 min.</td>
-                        <td>€ 105,-</td>
-                      </tr>
-                      <tr>
-                        <td>120 min.</td>
-                        <td>€ 135,-</td>
-                      </tr>
-                    </table>
-                  </div>
+              </summary>
+              <div class="service-detail-inner">
+                <img alt="Traditionele Thaise massage bij Pesila" loading="lazy" src="images/services/traditioneel.avif" />
+                <p>De Traditionele Thaise massage, ook wel nuat phaen boran (Thai: นวดแผนโบราณ, "antieke massage stijl") genoemd, is een van de oudste genezingsmethoden ter wereld. In de Thaise cultuur werd ziekte beschouwd als een onbalans in lichaam of geest, en mensen zochten hulp in lokale tempels. Daar werden zij behandeld volgens de vier pijlers van de traditionele geneeskunde: spirituele begeleiding, voeding, kruiden en massage.</p>
+                <div class="pricing-table">
+                  <table aria-label="Prijzen voor traditionele Thaise massage">
+                    <tr>
+                      <th scope="col">Duur</th>
+                      <th scope="col">Prijs</th>
+                    </tr>
+                    <tr>
+                      <td>30 min.</td>
+                      <td>€ 45,-</td>
+                    </tr>
+                    <tr>
+                      <td>60 min.</td>
+                      <td>€ 70,-</td>
+                    </tr>
+                    <tr>
+                      <td>90 min.</td>
+                      <td>€ 105,-</td>
+                    </tr>
+                    <tr>
+                      <td>120 min.</td>
+                      <td>€ 135,-</td>
+                    </tr>
+                  </table>
                 </div>
               </div>
-            </article>
-            <article aria-expanded="false" aria-labelledby="aroma-massage" class="service-card" tabindex="0">
-              <div class="service-summary">
+            </details>
+            <details class="service-card" name="service-card">
+              <summary class="service-summary">
                 <img alt="Aroma-oliemassage bij Pesila" class="service-thumb" loading="lazy" width="72" height="72" src="images/services/aroma-thumb.avif" />
-                <div class="service-info">
-                  <h3 id="aroma-massage">Aroma-oliemassage</h3>
-                  <div class="service-subtitle">Vanaf € 80,- · 60–120 min</div>
-                </div>
+                <h3 id="aroma-massage">Aroma-oliemassage</h3>
+                <span class="service-subtitle">Vanaf € 80,- · 60–120 min</span>
                 <span class="service-chevron" aria-hidden="true">›</span>
-              </div>
-              <div class="service-detail">
-                <div class="service-detail-inner">
-                  <img alt="Aroma-oliemassage bij Pesila" loading="lazy" src="images/services/aroma.avif" />
-                  <p>
-                    Een aroma-olie massage is een vorm van kruidengeneeskunde die gebaseerd is op het gebruik van etherische oliën afkomstig van kruiden, bloemen en andere plantendelen.
-                    Aromatherapie, een combinatie van de woorden aroma (geur) en therapie (behandeling), maakt gebruik van geuren om het welzijn te bevorderen. Deze vorm van therapie wordt vooral ingezet bij klachten zoals spanning, angst en slapeloosheid. De geuren zouden inwerken op het onderbewuste en helpen om een verstoord zenuwstelsel weer in balans te brengen.
-                  </p>
-                  <div class="pricing-table">
-                    <table aria-label="Prijzen voor aroma-oliemassage">
-                      <tr>
-                        <th scope="col">Duur</th>
-                        <th scope="col">Prijs</th>
-                      </tr>
-                      <tr>
-                        <td>60 min.</td>
-                        <td>€ 80,-</td>
-                      </tr>
-                      <tr>
-                        <td>90 min.</td>
-                        <td>€ 115,-</td>
-                      </tr>
-                      <tr>
-                        <td>120 min.</td>
-                        <td>€ 145,-</td>
-                      </tr>
-                    </table>
-                  </div>
+              </summary>
+              <div class="service-detail-inner">
+                <img alt="Aroma-oliemassage bij Pesila" loading="lazy" src="images/services/aroma.avif" />
+                <p>
+                  Een aroma-olie massage is een vorm van kruidengeneeskunde die gebaseerd is op het gebruik van etherische oliën afkomstig van kruiden, bloemen en andere plantendelen.
+                  Aromatherapie, een combinatie van de woorden aroma (geur) en therapie (behandeling), maakt gebruik van geuren om het welzijn te bevorderen. Deze vorm van therapie wordt vooral ingezet bij klachten zoals spanning, angst en slapeloosheid. De geuren zouden inwerken op het onderbewuste en helpen om een verstoord zenuwstelsel weer in balans te brengen.
+                </p>
+                <div class="pricing-table">
+                  <table aria-label="Prijzen voor aroma-oliemassage">
+                    <tr>
+                      <th scope="col">Duur</th>
+                      <th scope="col">Prijs</th>
+                    </tr>
+                    <tr>
+                      <td>60 min.</td>
+                      <td>€ 80,-</td>
+                    </tr>
+                    <tr>
+                      <td>90 min.</td>
+                      <td>€ 115,-</td>
+                    </tr>
+                    <tr>
+                      <td>120 min.</td>
+                      <td>€ 145,-</td>
+                    </tr>
+                  </table>
                 </div>
               </div>
-            </article>
-            <article aria-expanded="false" aria-labelledby="foot-massage" class="service-card" tabindex="0">
-              <div class="service-summary">
+            </details>
+            <details class="service-card" name="service-card">
+              <summary class="service-summary">
                 <img alt="Voetreflexmassage bij Pesila" class="service-thumb" loading="lazy" width="72" height="72" src="images/services/voeten-thumb.avif" />
-                <div class="service-info">
-                  <h3 id="foot-massage">
-                    Voetreflexmassage
-                  </h3>
-                  <div class="service-subtitle">Vanaf € 45,- · 30–120 min</div>
-                </div>
+                <h3 id="foot-massage">
+                  Voetreflexmassage
+                </h3>
+                <span class="service-subtitle">Vanaf € 45,- · 30–120 min</span>
                 <span class="service-chevron" aria-hidden="true">›</span>
-              </div>
-              <div class="service-detail">
-                <div class="service-detail-inner">
-                  <img alt="Voetreflexmassage bij Pesila" loading="lazy" src="images/services/voeten.avif" />
-                  <p>Ontspan met een Thaise voetreflexmassage, waarbij drukpunten op de voetzolen worden gestimuleerd met een massagestokje. Deze behandeling verbetert de doorbloeding, verlicht spanning en activeert je energie.</p>
-                  <div class="pricing-table">
-                    <table aria-label="Prijzen voor voetreflexmassage">
-                      <tr>
-                        <th scope="col">Duur</th>
-                        <th scope="col">Prijs</th>
-                      </tr>
-                      <tr>
-                        <td>30 min.</td>
-                        <td>€ 45,-</td>
-                      </tr>
-                      <tr>
-                        <td>60 min.</td>
-                        <td>€ 70,-</td>
-                      </tr>
-                      <tr>
-                        <td>90 min.</td>
-                        <td>€ 105,-</td>
-                      </tr>
-                      <tr>
-                        <td>120 min.</td>
-                        <td>€ 135,-</td>
-                      </tr>
-                    </table>
-                  </div>
+              </summary>
+              <div class="service-detail-inner">
+                <img alt="Voetreflexmassage bij Pesila" loading="lazy" src="images/services/voeten.avif" />
+                <p>Ontspan met een Thaise voetreflexmassage, waarbij drukpunten op de voetzolen worden gestimuleerd met een massagestokje. Deze behandeling verbetert de doorbloeding, verlicht spanning en activeert je energie.</p>
+                <div class="pricing-table">
+                  <table aria-label="Prijzen voor voetreflexmassage">
+                    <tr>
+                      <th scope="col">Duur</th>
+                      <th scope="col">Prijs</th>
+                    </tr>
+                    <tr>
+                      <td>30 min.</td>
+                      <td>€ 45,-</td>
+                    </tr>
+                    <tr>
+                      <td>60 min.</td>
+                      <td>€ 70,-</td>
+                    </tr>
+                    <tr>
+                      <td>90 min.</td>
+                      <td>€ 105,-</td>
+                    </tr>
+                    <tr>
+                      <td>120 min.</td>
+                      <td>€ 135,-</td>
+                    </tr>
+                  </table>
                 </div>
               </div>
-            </article>
-            <article aria-expanded="false" aria-labelledby="neck-shoulder-massage" class="service-card" tabindex="0">
-              <div class="service-summary">
+            </details>
+            <details class="service-card" name="service-card">
+              <summary class="service-summary">
                 <img alt="Nek-schouder-hoofdmassage bij Pesila" class="service-thumb" loading="lazy" width="72" height="72" src="images/services/nek-schouder-thumb.avif" />
-                <div class="service-info">
-                  <h3 id="neck-shoulder-massage">Nek-schouder-hoofdmassage</h3>
-                  <div class="service-subtitle">Vanaf € 45,- · 30–120 min</div>
-                </div>
+                <h3 id="neck-shoulder-massage">Nek-schouder-hoofdmassage</h3>
+                <span class="service-subtitle">Vanaf € 45,- · 30–120 min</span>
                 <span class="service-chevron" aria-hidden="true">›</span>
-              </div>
-              <div class="service-detail">
-                <div class="service-detail-inner">
-                  <img alt="Nek-schouder-hoofdmassage bij Pesila" loading="lazy" src="images/services/nek-schouder.avif" />
-                  <div>
-                    <p>Spanning manifesteert zich bij veel mensen in de schouders en nek, vaak als gevolg van een verkeerde werkhouding en langdurig zittend werk. Daarnaast kunnen werkstress en een hoog werktempo leiden tot aanzienlijke spierspanning en verkramping. We vinden vaak te weinig manieren om zowel lichamelijke als geestelijke spanning los te laten, waardoor fysieke klachten zich kunnen ontwikkelen.</p>
-                    <p>Als deze spanningen niet worden aangepakt en de spieren herhaaldelijk overbelast raken, kunnen er langdurige pijnklachten ontstaan. Zo kan bijvoorbeeld hoofdpijn optreden doordat de spieren in de nek, rug en schouders te gespannen raken, verharden en spierknopen vormen. Deze pijn kan vervolgens uitstralen naar andere delen van het lichaam, met verdere gevolgen.</p>
-                    <p>Een rug-, nek- en schoudermassage biedt een ontspannende behandeling die zich volledig richt op deze problematische gebieden. Door middel van speciale massagetechnieken worden stijve en pijnlijke spieren losgemaakt, wat zorgt voor snelle verlichting van specifieke klachten.</p>
-                  </div>
-                  <div class="pricing-table">
-                    <table aria-label="Prijzen voor nek-schouder-hoofdmassage">
-                      <tr>
-                        <th scope="col">Duur</th>
-                        <th scope="col">Prijs</th>
-                      </tr>
-                      <tr>
-                        <td>30 min.</td>
-                        <td>€ 45,-</td>
-                      </tr>
-                      <tr>
-                        <td>60 min.</td>
-                        <td>€ 70,-</td>
-                      </tr>
-                      <tr>
-                        <td>90 min.</td>
-                        <td>€ 105,-</td>
-                      </tr>
-                      <tr>
-                        <td>120 min.</td>
-                        <td>€ 135,-</td>
-                      </tr>
-                    </table>
-                  </div>
+              </summary>
+              <div class="service-detail-inner">
+                <img alt="Nek-schouder-hoofdmassage bij Pesila" loading="lazy" src="images/services/nek-schouder.avif" />
+                <div>
+                  <p>Spanning manifesteert zich bij veel mensen in de schouders en nek, vaak als gevolg van een verkeerde werkhouding en langdurig zittend werk. Daarnaast kunnen werkstress en een hoog werktempo leiden tot aanzienlijke spierspanning en verkramping. We vinden vaak te weinig manieren om zowel lichamelijke als geestelijke spanning los te laten, waardoor fysieke klachten zich kunnen ontwikkelen.</p>
+                  <p>Als deze spanningen niet worden aangepakt en de spieren herhaaldelijk overbelast raken, kunnen er langdurige pijnklachten ontstaan. Zo kan bijvoorbeeld hoofdpijn optreden doordat de spieren in de nek, rug en schouders te gespannen raken, verharden en spierknopen vormen. Deze pijn kan vervolgens uitstralen naar andere delen van het lichaam, met verdere gevolgen.</p>
+                  <p>Een rug-, nek- en schoudermassage biedt een ontspannende behandeling die zich volledig richt op deze problematische gebieden. Door middel van speciale massagetechnieken worden stijve en pijnlijke spieren losgemaakt, wat zorgt voor snelle verlichting van specifieke klachten.</p>
+                </div>
+                <div class="pricing-table">
+                  <table aria-label="Prijzen voor nek-schouder-hoofdmassage">
+                    <tr>
+                      <th scope="col">Duur</th>
+                      <th scope="col">Prijs</th>
+                    </tr>
+                    <tr>
+                      <td>30 min.</td>
+                      <td>€ 45,-</td>
+                    </tr>
+                    <tr>
+                      <td>60 min.</td>
+                      <td>€ 70,-</td>
+                    </tr>
+                    <tr>
+                      <td>90 min.</td>
+                      <td>€ 105,-</td>
+                    </tr>
+                    <tr>
+                      <td>120 min.</td>
+                      <td>€ 135,-</td>
+                    </tr>
+                  </table>
                 </div>
               </div>
-            </article>
-            <article aria-expanded="false" aria-labelledby="hot-stone-massage" class="service-card" tabindex="0">
-              <div class="service-summary">
+            </details>
+            <details class="service-card" name="service-card">
+              <summary class="service-summary">
                 <img alt="Hot stone massage bij Pesila" class="service-thumb" loading="lazy" width="72" height="72" src="images/services/hotstone-thumb.avif" />
-                <div class="service-info">
-                  <h3 id="hot-stone-massage">Hot Stone Massage</h3>
-                  <div class="service-subtitle">Vanaf € 80,- · 60–120 min</div>
-                </div>
+                <h3 id="hot-stone-massage">Hot Stone Massage</h3>
+                <span class="service-subtitle">Vanaf € 80,- · 60–120 min</span>
                 <span class="service-chevron" aria-hidden="true">›</span>
-              </div>
-              <div class="service-detail">
-                <div class="service-detail-inner">
-                  <img alt="Hot stone massage bij Pesila" loading="lazy" src="images/services/hotstone.avif" />
-                  <div>
-                    <p>
-                      De stenen die bij een hot stone-massage worden gebruikt, zijn meestal gemaakt van
-                      basalt, een hard vulkanisch gesteente met een hoge dichtheid. Deze eigenschap maakt basalt zeer geschikt om warmte goed vast te houden. De stenen worden opgewarmd in een speciale verwarmingsunit, vaak gevuld met water en verwarmd tot een temperatuur van ongeveer 52 tot 54°C. Tijdens de massage hebben de stenen meestal een werktemperatuur van ongeveer 45°C.
-                    </p>
-                    <p>De massage begint doorgaans met handmatige technieken, waarna de hete stenen worden ingezet. Enkele stenen worden op specifieke punten van het lichaam geplaatst, zoals de rug of handen, terwijl andere stenen door de masseur worden gebruikt om de spieren te masseren en te ontspannen.</p>
-                    <p>In sommige stijlen van hot stone-massage worden ook gekoelde stenen gebruikt, meestal gemaakt van marmer. Deze stenen worden in ijswater gekoeld en dienen als aanvulling op de warme stenen voor een afwisselend thermisch effect.</p>
-                  </div>
-                  <div class="pricing-table">
-                    <table aria-label="Prijzen voor hot stone massage">
-                      <tr>
-                        <th scope="col">Duur</th>
-                        <th scope="col">Prijs</th>
-                      </tr>
-                      <tr>
-                        <td>60 min.</td>
-                        <td>€ 80,-</td>
-                      </tr>
-                      <tr>
-                        <td>90 min.</td>
-                        <td>€ 115,-</td>
-                      </tr>
-                      <tr>
-                        <td>120 min.</td>
-                        <td>€ 145,-</td>
-                      </tr>
-                    </table>
-                  </div>
+              </summary>
+              <div class="service-detail-inner">
+                <img alt="Hot stone massage bij Pesila" loading="lazy" src="images/services/hotstone.avif" />
+                <div>
+                  <p>
+                    De stenen die bij een hot stone-massage worden gebruikt, zijn meestal gemaakt van
+                    basalt, een hard vulkanisch gesteente met een hoge dichtheid. Deze eigenschap maakt basalt zeer geschikt om warmte goed vast te houden. De stenen worden opgewarmd in een speciale verwarmingsunit, vaak gevuld met water en verwarmd tot een temperatuur van ongeveer 52 tot 54°C. Tijdens de massage hebben de stenen meestal een werktemperatuur van ongeveer 45°C.
+                  </p>
+                  <p>De massage begint doorgaans met handmatige technieken, waarna de hete stenen worden ingezet. Enkele stenen worden op specifieke punten van het lichaam geplaatst, zoals de rug of handen, terwijl andere stenen door de masseur worden gebruikt om de spieren te masseren en te ontspannen.</p>
+                  <p>In sommige stijlen van hot stone-massage worden ook gekoelde stenen gebruikt, meestal gemaakt van marmer. Deze stenen worden in ijswater gekoeld en dienen als aanvulling op de warme stenen voor een afwisselend thermisch effect.</p>
+                </div>
+                <div class="pricing-table">
+                  <table aria-label="Prijzen voor hot stone massage">
+                    <tr>
+                      <th scope="col">Duur</th>
+                      <th scope="col">Prijs</th>
+                    </tr>
+                    <tr>
+                      <td>60 min.</td>
+                      <td>€ 80,-</td>
+                    </tr>
+                    <tr>
+                      <td>90 min.</td>
+                      <td>€ 115,-</td>
+                    </tr>
+                    <tr>
+                      <td>120 min.</td>
+                      <td>€ 145,-</td>
+                    </tr>
+                  </table>
                 </div>
               </div>
-            </article>
-            <article aria-expanded="false" aria-labelledby="duo-massage" class="service-card" tabindex="0">
-              <div class="service-summary">
+            </details>
+            <details class="service-card" name="service-card">
+              <summary class="service-summary">
                 <img alt="Duo-massage bij Pesila" class="service-thumb" loading="lazy" width="72" height="72" src="images/services/duo-thumb.avif" />
-                <div class="service-info">
-                  <h3 id="duo-massage">Duo-massage <span class="badge-popular">Meest gekozen</span></h3>
-                  <div class="service-subtitle">Vanaf € 135,- · 60–120 min</div>
-                </div>
+                <h3 id="duo-massage">Duo-massage <span class="badge-popular">Meest gekozen</span></h3>
+                <span class="service-subtitle">Vanaf € 135,- · 60–120 min</span>
                 <span class="service-chevron" aria-hidden="true">›</span>
-              </div>
-              <div class="service-detail">
-                <div class="service-detail-inner">
-                  <img alt="Duo-massage bij Pesila" loading="lazy" src="images/services/duo.avif" />
-                  <div>
-                    <p>Ontsnap aan de dagelijkse stress in onze traditionele Thaise massagesalon! Ervaar een duo-massage, waarbij jullie samen genieten van authentieke Thaise technieken die lichaam en geest ontspannen. Onze ervaren masseurs zorgen voor een harmonieuze en rustgevende ervaring.</p>
-                    <p>Laat je verwennen in een serene omgeving. Onze duo-massage biedt perfecte ontspanning voor koppels of vrienden, met eeuwenoude Thaise methoden die spanning verlichten. Boek nu voor een unieke, gedeelde wellness-ervaring die jullie dichter bij elkaar brengt.</p>
-                  </div>
-                  <div class="pricing-table">
-                    <table aria-label="Prijzen voor duo-massage">
-                      <tr>
-                        <th scope="col">Duur</th>
-                        <th scope="col">Prijs</th>
-                      </tr>
-                      <tr>
-                        <td>60 min.</td>
-                        <td>€ 135,-</td>
-                      </tr>
-                      <tr>
-                        <td>90 min.</td>
-                        <td>€ 200,-</td>
-                      </tr>
-                      <tr>
-                        <td>120 min.</td>
-                        <td>€ 260,-</td>
-                      </tr>
-                    </table>
-                  </div>
+              </summary>
+              <div class="service-detail-inner">
+                <img alt="Duo-massage bij Pesila" loading="lazy" src="images/services/duo.avif" />
+                <div>
+                  <p>Ontsnap aan de dagelijkse stress in onze traditionele Thaise massagesalon! Ervaar een duo-massage, waarbij jullie samen genieten van authentieke Thaise technieken die lichaam en geest ontspannen. Onze ervaren masseurs zorgen voor een harmonieuze en rustgevende ervaring.</p>
+                  <p>Laat je verwennen in een serene omgeving. Onze duo-massage biedt perfecte ontspanning voor koppels of vrienden, met eeuwenoude Thaise methoden die spanning verlichten. Boek nu voor een unieke, gedeelde wellness-ervaring die jullie dichter bij elkaar brengt.</p>
+                </div>
+                <div class="pricing-table">
+                  <table aria-label="Prijzen voor duo-massage">
+                    <tr>
+                      <th scope="col">Duur</th>
+                      <th scope="col">Prijs</th>
+                    </tr>
+                    <tr>
+                      <td>60 min.</td>
+                      <td>€ 135,-</td>
+                    </tr>
+                    <tr>
+                      <td>90 min.</td>
+                      <td>€ 200,-</td>
+                    </tr>
+                    <tr>
+                      <td>120 min.</td>
+                      <td>€ 260,-</td>
+                    </tr>
+                  </table>
                 </div>
               </div>
-            </article>
-            <article aria-expanded="false" aria-labelledby="pregnancy-massage" class="service-card" tabindex="0">
-              <div class="service-summary">
+            </details>
+            <details class="service-card" name="service-card">
+              <summary class="service-summary">
                 <img alt="Zwangerschapsmassage bij Pesila" class="service-thumb" loading="lazy" width="72" height="72" src="images/services/zwangerschap-thumb.avif" />
-                <div class="service-info">
-                  <h3 id="pregnancy-massage">Zwangerschapsmassage</h3>
-                  <div class="service-subtitle">€ 70,- · 60 min</div>
-                </div>
+                <h3 id="pregnancy-massage">Zwangerschapsmassage</h3>
+                <span class="service-subtitle">€ 70,- · 60 min</span>
                 <span class="service-chevron" aria-hidden="true">›</span>
-              </div>
-              <div class="service-detail">
-                <div class="service-detail-inner">
-                  <img alt="Zwangerschapsmassage bij Pesila" loading="lazy" src="images/services/zwangerschap.avif" />
-                  <div>
-                    <p>Ervaar een unieke zwangerschapsmassage met Thaise invloeden in onze salon. Deze zachte, traditionele technieken verlichten spanning, rugpijn en vermoeidheid, terwijl ze je innerlijke rust versterken.</p>
-                    <p>In een serene omgeving combineren onze ervaren masseuses Thaise wijsheid met zorg, voor een onvergetelijke, ontspannende ervaring voor aanstaande moeders.</p>
-                  </div>
-                  <div class="pricing-table">
-                    <table aria-label="Prijzen voor zwangerschapsmassage">
-                      <tr>
-                        <th scope="col">Duur</th>
-                        <th scope="col">Prijs</th>
-                      </tr>
-                      <tr>
-                        <td>60 min.</td>
-                        <td>€ 70,-</td>
-                      </tr>
-                    </table>
-                  </div>
+              </summary>
+              <div class="service-detail-inner">
+                <img alt="Zwangerschapsmassage bij Pesila" loading="lazy" src="images/services/zwangerschap.avif" />
+                <div>
+                  <p>Ervaar een unieke zwangerschapsmassage met Thaise invloeden in onze salon. Deze zachte, traditionele technieken verlichten spanning, rugpijn en vermoeidheid, terwijl ze je innerlijke rust versterken.</p>
+                  <p>In een serene omgeving combineren onze ervaren masseuses Thaise wijsheid met zorg, voor een onvergetelijke, ontspannende ervaring voor aanstaande moeders.</p>
+                </div>
+                <div class="pricing-table">
+                  <table aria-label="Prijzen voor zwangerschapsmassage">
+                    <tr>
+                      <th scope="col">Duur</th>
+                      <th scope="col">Prijs</th>
+                    </tr>
+                    <tr>
+                      <td>60 min.</td>
+                      <td>€ 70,-</td>
+                    </tr>
+                  </table>
                 </div>
               </div>
-            </article>
-            <article aria-expanded="false" aria-labelledby="sports-massage" class="service-card" tabindex="0">
-              <div class="service-summary">
+            </details>
+            <details class="service-card" name="service-card">
+              <summary class="service-summary">
                 <img alt="Sportmassage bij Pesila" class="service-thumb" loading="lazy" width="72" height="72" src="images/services/sport-thumb.avif" />
-                <div class="service-info">
-                  <h3 id="sports-massage">Sportmassage</h3>
-                  <div class="service-subtitle">Vanaf € 70,- · 60–120 min</div>
-                </div>
+                <h3 id="sports-massage">Sportmassage</h3>
+                <span class="service-subtitle">Vanaf € 70,- · 60–120 min</span>
                 <span class="service-chevron" aria-hidden="true">›</span>
-              </div>
-              <div class="service-detail">
-                <div class="service-detail-inner">
-                  <img alt="Sportmassage bij Pesila" loading="lazy" src="images/services/sport.avif" />
-                  <div>
-                    <p>Sportmassage is een specifieke vorm waarbij verschillende technieken worden gebruikt om de prestaties van sporters te verbeteren. Deze massagevorm is echter ook geschikt voor niet-sporters, omdat het bijdraagt aan het verbeteren van de algehele lichamelijke conditie.</p>
-                    <p>
-                      Bij elke vorm van fysieke inspanning, groot of klein, ontstaan er afvalstoffen in het lichaam. Soms is het lichaam niet in staat deze afvalstoffen snel genoeg af te voeren, wat kan leiden tot stijve en pijnlijke spieren die minder goed functioneren. Spanningen of stijfheid in spieren en gewrichten kunnen niet alleen ongemak veroorzaken, maar je ook beperken in je dagelijkse activiteiten. Voor sporters is een snel herstel essentieel om bij de volgende training of
-                      activiteit weer optimaal te kunnen presteren.
-                    </p>
-                    <p>Sportmassage helpt de doorbloeding te verbeteren en afvalstoffen sneller af te voeren. Dit vermindert spanning en stijfheid in de spieren, waardoor je weer in topvorm komt. Of je nu traint voor een marathon of een rondje hardloopt, een goede sportmasseur weet welke technieken nodig zijn om je te ondersteunen in het bereiken van jouw beste prestaties.</p>
-                  </div>
-                  <div class="pricing-table">
-                    <table aria-label="Prijzen voor sportmassage">
-                      <tr>
-                        <th scope="col">Duur</th>
-                        <th scope="col">Prijs</th>
-                      </tr>
-                      <tr>
-                        <td>60 min.</td>
-                        <td>€ 70,-</td>
-                      </tr>
-                      <tr>
-                        <td>90 min.</td>
-                        <td>€ 115,-</td>
-                      </tr>
-                      <tr>
-                        <td>120 min.</td>
-                        <td>€ 135,-</td>
-                      </tr>
-                    </table>
-                  </div>
+              </summary>
+              <div class="service-detail-inner">
+                <img alt="Sportmassage bij Pesila" loading="lazy" src="images/services/sport.avif" />
+                <div>
+                  <p>Sportmassage is een specifieke vorm waarbij verschillende technieken worden gebruikt om de prestaties van sporters te verbeteren. Deze massagevorm is echter ook geschikt voor niet-sporters, omdat het bijdraagt aan het verbeteren van de algehele lichamelijke conditie.</p>
+                  <p>
+                    Bij elke vorm van fysieke inspanning, groot of klein, ontstaan er afvalstoffen in het lichaam. Soms is het lichaam niet in staat deze afvalstoffen snel genoeg af te voeren, wat kan leiden tot stijve en pijnlijke spieren die minder goed functioneren. Spanningen of stijfheid in spieren en gewrichten kunnen niet alleen ongemak veroorzaken, maar je ook beperken in je dagelijkse activiteiten. Voor sporters is een snel herstel essentieel om bij de volgende training of
+                    activiteit weer optimaal te kunnen presteren.
+                  </p>
+                  <p>Sportmassage helpt de doorbloeding te verbeteren en afvalstoffen sneller af te voeren. Dit vermindert spanning en stijfheid in de spieren, waardoor je weer in topvorm komt. Of je nu traint voor een marathon of een rondje hardloopt, een goede sportmasseur weet welke technieken nodig zijn om je te ondersteunen in het bereiken van jouw beste prestaties.</p>
+                </div>
+                <div class="pricing-table">
+                  <table aria-label="Prijzen voor sportmassage">
+                    <tr>
+                      <th scope="col">Duur</th>
+                      <th scope="col">Prijs</th>
+                    </tr>
+                    <tr>
+                      <td>60 min.</td>
+                      <td>€ 70,-</td>
+                    </tr>
+                    <tr>
+                      <td>90 min.</td>
+                      <td>€ 105,-</td>
+                    </tr>
+                    <tr>
+                      <td>120 min.</td>
+                      <td>€ 135,-</td>
+                    </tr>
+                  </table>
                 </div>
               </div>
-            </article>
-            <article aria-expanded="false" aria-labelledby="deep-tissue-massage" class="service-card" tabindex="0">
-              <div class="service-summary">
+            </details>
+            <details class="service-card" name="service-card">
+              <summary class="service-summary">
                 <img alt="Deep tissue massage bij Pesila" class="service-thumb" loading="lazy" width="72" height="72" src="images/services/deep-tissue-thumb.avif" />
-                <div class="service-info">
-                  <h3 id="deep-tissue-massage">
-                    Deep Tissue Massage
-                  </h3>
-                  <div class="service-subtitle">Vanaf € 70,- · 60–120 min</div>
-                </div>
+                <h3 id="deep-tissue-massage">
+                  Deep Tissue Massage
+                </h3>
+                <span class="service-subtitle">Vanaf € 70,- · 60–120 min</span>
                 <span class="service-chevron" aria-hidden="true">›</span>
-              </div>
-              <div class="service-detail">
-                <div class="service-detail-inner">
-                  <img alt="Deep tissue massage bij Pesila" loading="lazy" src="images/services/deep-tissue.avif" />
-                  <div>
-                    <p>Een deep tissue massage is een krachtige manier om de balans in je lichaam te herstellen. Diepe, langzame massagetechnieken bevorderen de energiestroom in je lichaam, waardoor opgebouwde stress en spanning geleidelijk worden losgelaten. Deze massage werkt niet alleen op fysiek niveau, maar heeft ook een kalmerend effect op de geest. Het is daarom bijzonder geschikt voor mensen met langdurige spanning in zowel lichaam als geest.</p>
-                    <p>Het resultaat laat meestal niet lang op zich wachten. Al snel voel je je lichter en energieker, waardoor je weer klaar bent om de wereld aan te kunnen.</p>
-                  </div>
-                  <div class="pricing-table">
-                    <table aria-label="Prijzen voor deep tissue massage">
-                      <tr>
-                        <th scope="col">Duur</th>
-                        <th scope="col">Prijs</th>
-                      </tr>
-                      <tr>
-                        <td>60 min.</td>
-                        <td>€ 70,-</td>
-                      </tr>
-                      <tr>
-                        <td>90 min.</td>
-                        <td>€ 115,-</td>
-                      </tr>
-                      <tr>
-                        <td>120 min.</td>
-                        <td>€ 135,-</td>
-                      </tr>
-                    </table>
-                  </div>
+              </summary>
+              <div class="service-detail-inner">
+                <img alt="Deep tissue massage bij Pesila" loading="lazy" src="images/services/deep-tissue.avif" />
+                <div>
+                  <p>Een deep tissue massage is een krachtige manier om de balans in je lichaam te herstellen. Diepe, langzame massagetechnieken bevorderen de energiestroom in je lichaam, waardoor opgebouwde stress en spanning geleidelijk worden losgelaten. Deze massage werkt niet alleen op fysiek niveau, maar heeft ook een kalmerend effect op de geest. Het is daarom bijzonder geschikt voor mensen met langdurige spanning in zowel lichaam als geest.</p>
+                  <p>Het resultaat laat meestal niet lang op zich wachten. Al snel voel je je lichter en energieker, waardoor je weer klaar bent om de wereld aan te kunnen.</p>
+                </div>
+                <div class="pricing-table">
+                  <table aria-label="Prijzen voor deep tissue massage">
+                    <tr>
+                      <th scope="col">Duur</th>
+                      <th scope="col">Prijs</th>
+                    </tr>
+                    <tr>
+                      <td>60 min.</td>
+                      <td>€ 70,-</td>
+                    </tr>
+                    <tr>
+                      <td>90 min.</td>
+                      <td>€ 105,-</td>
+                    </tr>
+                    <tr>
+                      <td>120 min.</td>
+                      <td>€ 135,-</td>
+                    </tr>
+                  </table>
                 </div>
               </div>
-            </article>
-            <article aria-expanded="false" aria-labelledby="herbal-massage" class="service-card" tabindex="0">
-              <div class="service-summary">
+            </details>
+            <details class="service-card" name="service-card">
+              <summary class="service-summary">
                 <img alt="Kruidenstempelmassage bij Pesila" class="service-thumb" loading="lazy" width="72" height="72" src="images/services/kruidenstempel-thumb.avif" />
-                <div class="service-info">
-                  <h3 id="herbal-massage">
-                    Kruidenstempelmassage
-                  </h3>
-                  <div class="service-subtitle">Vanaf € 80,- · 60–120 min</div>
-                </div>
+                <h3 id="herbal-massage">
+                  Kruidenstempelmassage
+                </h3>
+                <span class="service-subtitle">Vanaf € 80,- · 60–120 min</span>
                 <span class="service-chevron" aria-hidden="true">›</span>
-              </div>
-              <div class="service-detail">
-                <div class="service-detail-inner">
-                  <img alt="Kruidenstempelmassage bij Pesila" loading="lazy" src="images/services/kruidenstempel.avif" />
-                  <div>
-                    <p>Een kruidenstempelmassage is een unieke massagetechniek waarbij gebruik wordt gemaakt van verwarmde kruidenstempels. Deze stempels, gemaakt van katoenen buideltjes gevuld met zorgvuldig geselecteerde kruiden, zijn gebaseerd op eeuwenoude Oosterse recepten. Vaak wordt een essentiële olie toegevoegd om de werking van de massage te versterken.</p>
-                    <p>Door de warmte van de stempels komen de geuren en geneeskrachtige eigenschappen van de kruiden optimaal vrij, wat zorgt voor een diepe ontspanning en een weldadig effect op lichaam en geest.</p>
-                  </div>
-                  <div class="pricing-table">
-                    <table aria-label="Prijzen voor kruidenstempelmassage">
-                      <tr>
-                        <th scope="col">Duur</th>
-                        <th scope="col">Prijs</th>
-                      </tr>
-                      <tr>
-                        <td>60 min.</td>
-                        <td>€ 80,-</td>
-                      </tr>
-                      <tr>
-                        <td>90 min.</td>
-                        <td>€ 115,-</td>
-                      </tr>
-                      <tr>
-                        <td>120 min.</td>
-                        <td>€ 145,-</td>
-                      </tr>
-                    </table>
-                  </div>
+              </summary>
+              <div class="service-detail-inner">
+                <img alt="Kruidenstempelmassage bij Pesila" loading="lazy" src="images/services/kruidenstempel.avif" />
+                <div>
+                  <p>Een kruidenstempelmassage is een unieke massagetechniek waarbij gebruik wordt gemaakt van verwarmde kruidenstempels. Deze stempels, gemaakt van katoenen buideltjes gevuld met zorgvuldig geselecteerde kruiden, zijn gebaseerd op eeuwenoude Oosterse recepten. Vaak wordt een essentiële olie toegevoegd om de werking van de massage te versterken.</p>
+                  <p>Door de warmte van de stempels komen de geuren en geneeskrachtige eigenschappen van de kruiden optimaal vrij, wat zorgt voor een diepe ontspanning en een weldadig effect op lichaam en geest.</p>
+                </div>
+                <div class="pricing-table">
+                  <table aria-label="Prijzen voor kruidenstempelmassage">
+                    <tr>
+                      <th scope="col">Duur</th>
+                      <th scope="col">Prijs</th>
+                    </tr>
+                    <tr>
+                      <td>60 min.</td>
+                      <td>€ 80,-</td>
+                    </tr>
+                    <tr>
+                      <td>90 min.</td>
+                      <td>€ 115,-</td>
+                    </tr>
+                    <tr>
+                      <td>120 min.</td>
+                      <td>€ 145,-</td>
+                    </tr>
+                  </table>
                 </div>
               </div>
-            </article>
+            </details>
           </div>
           <div class="text-center mt-5">
             <picture>
@@ -1564,7 +1500,7 @@
               <summary>Hoeveel kost een massage bij Pesila?</summary>
               <div class="faq-answer">
                 <p>
-                  Onze prijzen beginnen vanaf €40 voor een 30-minuten massage. Een sessie van 60 minuten kost vanaf €65, en 90 minuten vanaf €95. Duo-massages starten vanaf €125 voor 60 minuten. Bekijk alle prijzen bij onze
+                  Onze prijzen beginnen vanaf €45 voor een 30-minuten massage. Een sessie van 60 minuten kost vanaf €70, en 90 minuten vanaf €105. Duo-massages starten vanaf €135 voor 60 minuten. Bekijk alle prijzen bij onze
                   <a href="#services" class="link-primary">massages & prijzen</a>.
                 </p>
               </div>
@@ -1603,9 +1539,9 @@
       <!-- Booking Section -->
       <section aria-labelledby="booking-heading" class="booking-section" id="booking">
         <div class="container">
-          <h2 class="section-title">Maak nu je afspraak</h2>
+          <h2 class="section-title" id="booking-heading">Maak nu je afspraak</h2>
           <!-- Vacation Notice -->
-          <div class="alert alert-info vacation-alert" role="alert" aria-live="polite" style="max-width: 800px; margin: 1.5rem auto; border-radius: 10px; border-left: 4px solid #0c5460;"><strong>🌴 Vakantieperiode</strong><br />Door onze vakantie zijn we van 18 t/m 26 juli 2026 niet beschikbaar voor afspraken. Vanaf 27 juli 2026 heten we je graag weer welkom!</div>
+          <div class="alert alert-info vacation-alert" hidden role="alert" aria-live="polite" style="max-width: 800px; margin: 1.5rem auto; border-radius: 10px; border-left: 4px solid #0c5460;"><strong>🌴 Vakantieperiode</strong><br />Door onze vakantie zijn we van 18 t/m 26 juli 2026 niet beschikbaar voor afspraken. Vanaf 27 juli 2026 heten we je graag weer welkom!</div>
 
           <div class="alert alert-warning" role="alert" style="max-width: 800px; margin: 1.5rem auto; border-radius: 10px; border-left: 4px solid #856404"><strong>⚠️ Belangrijk:</strong> Wij bieden uitsluitend professionele therapeutische massages in een respectvolle omgeving. Ongepast gedrag wordt niet getolereerd.</div>
 
@@ -1686,7 +1622,7 @@
               </div>
               <div class="col-12">
                 <label class="visually-hidden" for="notes">Bericht</label>
-                <textarea class="form-control" id="notes" name="Message" placeholder="Uw specifieke vraag. Gebruik de knop 'Boek nu' om een afspraak te maken." rows="4"></textarea>
+                <textarea class="form-control" id="notes" name="Message" placeholder="Je specifieke vraag. Gebruik de knop 'Boek nu' om een afspraak te maken." rows="4"></textarea>
               </div>
               <div class="col-12 text-center">
                 <button class="btn btn-primary btn-custom mt-4 mb-2" type="submit">Verstuur je aanvraag</button>
@@ -1822,8 +1758,9 @@
               <li><a href="/index.html#home">Home</a></li>
               <li><a href="/index.html#services">Massages</a></li>
               <li><a href="/index.html#booking">Boek nu</a></li>
-              <li><a href="/gallery.html">Gallerij</a></li>
+              <li><a href="/gallery.html">Galerij</a></li>
               <li><a href="/index.html#contact">Contact</a></li>
+              <li><a href="/privacy.html">Privacy &amp; cookies</a></li>
             </ul>
           </div>
           <div>
@@ -1839,6 +1776,7 @@
         </div>
         <div class="footer-bottom">
           <p>&copy; 2026 Pesila Thai Massage. Alle rechten voorbehouden.</p>
+          <p>KvK 94708436 &middot; BTW NL 8668 66 759 B01</p>
         </div>
       </div>
     </footer>
@@ -1915,9 +1853,11 @@
           const showNoticeFrom = new Date(startDate.getTime() - daysBeforeNotice * 24 * 60 * 60 * 1000);
           const now = new Date();
 
-          if (now < showNoticeFrom || now > endDate) {
+          // Notices are hidden in the HTML, so an expired vacation never
+          // shows to crawlers or visitors without JavaScript.
+          if (now >= showNoticeFrom && now <= endDate) {
             document.querySelectorAll(".vacation-alert, .hero-vacation-notice").forEach((notice) => {
-              notice.style.display = "none";
+              notice.hidden = false;
             });
           }
         };
@@ -2007,47 +1947,35 @@
 
         // ==================== Service Cards ====================
         const initServiceCards = () => {
+          // The cards are native <details name="service-card">, so they open,
+          // close and exclude each other without JavaScript. This only adds
+          // the scroll correction and a fallback for exclusivity.
           const cards = document.querySelectorAll(".service-card");
           let scrollTimer;
 
           cards.forEach((card) => {
-            const toggleCard = () => {
-              const isExpanded = card.getAttribute("aria-expanded") === "true";
+            card.addEventListener("toggle", () => {
+              // Closing needs nothing: the timer below re-checks card.open,
+              // and clearing it here would cancel the scroll of the card
+              // that was just opened (its sibling's close event fires later).
+              if (!card.open) return;
+              clearTimeout(scrollTimer);
 
-              // Collapse all other cards first
+              // Browsers without <details name> support don't close the others
               cards.forEach((other) => {
-                if (other !== card) {
-                  other.setAttribute("aria-expanded", "false");
-                }
+                if (other !== card) other.open = false;
               });
 
-              // Toggle this card
-              card.setAttribute("aria-expanded", isExpanded ? "false" : "true");
-
-              // When expanding, scroll the card into view once the accordion
-              // animation (0.5s) settles. Collapsing another card above this
-              // one removes height and can pull this card behind the fixed
-              // navbar. A timer instead of transitionend: it also fires in
-              // browsers that can't animate grid-template-rows, and it can be
-              // cancelled when the card is collapsed mid-animation. No
-              // explicit behavior option, so CSS scroll-behavior (and its
-              // prefers-reduced-motion override) decides how to scroll.
-              clearTimeout(scrollTimer);
-              if (!isExpanded) {
-                scrollTimer = setTimeout(() => {
-                  if (card.getAttribute("aria-expanded") === "true") {
-                    card.scrollIntoView({ block: "start" });
-                  }
-                }, 500);
-              }
-            };
-
-            card.addEventListener("click", toggleCard);
-            card.addEventListener("keydown", (event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                toggleCard();
-              }
+              // Scroll the card into view once the accordion animation (0.5s)
+              // settles. Collapsing another card above this one removes
+              // height and can pull this card behind the fixed navbar. A
+              // timer instead of transitionend: it also fires in browsers
+              // that can't animate the height. No explicit behavior option,
+              // so CSS scroll-behavior (and its prefers-reduced-motion
+              // override) decides how to scroll.
+              scrollTimer = setTimeout(() => {
+                if (card.open) card.scrollIntoView({ block: "start" });
+              }, 500);
             });
           });
         };
@@ -2123,6 +2051,12 @@
             }
           },
 
+          escapeHtml(value) {
+            const div = document.createElement("div");
+            div.textContent = value ?? "";
+            return div.innerHTML;
+          },
+
           generateStars(rating) {
             const fullStars = Math.floor(rating);
             const hasHalfStar = rating % 1 >= 0.5;
@@ -2164,8 +2098,8 @@
                 <div class="col-xl-3 col-md-6 mb-4">
                   <article class="testimonial-card">
                     <div class="star-rating">${this.generateStars(review.rating)}</div>
-                    <p class="card-text">"${review.text || ""}"</p>
-                    <cite class="review-author">${review.author_name || "Anoniem"}</cite>
+                    <p class="card-text">"${this.escapeHtml(review.text)}"</p>
+                    <cite class="review-author">${this.escapeHtml(review.author_name || "Anoniem")}</cite>
                   </article>
                 </div>
               `,
