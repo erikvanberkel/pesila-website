@@ -35,7 +35,7 @@ npx prettier --write .        # Uses .editorconfig
 - `scripts/build_reviews.py` - Deploy-time step that bakes Google reviews into `index.html`; on failure the page loads them in the browser instead
 
 ### Key Files
-- `css/main.css` - All styles: global rules with CSS variables (theming), homepage styles at the end
+- `css/main.css` - All styles, written mobile first: base rules are the phone layout, wider screens are added with `min-width` queries (768px, 992px, 1200px). Design tokens (colours, radii, spacing, `--nav-h`) are CSS variables at the top
 - `css/bootstrap.min.css` - Full Bootstrap; the deploy strips unused rules with PurgeCSS, so any Bootstrap class used in the HTML keeps working
 - `scripts/build_site.py` - Copies only the publishable files to `_site/` and fills in API key, cache-busting version, sitemap dates and copyright year. New top-level asset folders or root files must be added there to be published
 - `images/services/*.avif` - Service images (10 services)
@@ -56,6 +56,7 @@ CONFIG = { vacation, google, validation }  // Centralized constants
 handleVacationNotices()   // Date-based visibility
 initFormValidation()      // Email OR phone required
 initServiceCards()        // Expand/collapse
+initMobileBookBar()       // Hides the fixed "Boek nu" button while another booking button is on screen
 GoogleReviews.init()      // Dynamic loading with cache
 ```
 
@@ -92,17 +93,22 @@ AVIF → WebP → JPG/PNG (use `<picture>` element with fallbacks)
 ### Responsive Images
 Four breakpoints: 320px, 640px, 1280px, 1920px in `images/gallery/w*/`
 
+### Mobile First
+Design and write CSS for a phone first, then add `min-width` queries for wider screens. Do not add `max-width` queries. Check new work at 320px, 390px, 768px and 1440px wide.
+
 ### Accessibility Requirements
 - WCAG 2.2 Level AA compliant - maintain this standard
 - All images need descriptive Dutch alt text
 - Focus indicators: 3px solid primary color
-- Interactive elements need `scroll-margin-top: 5rem` (fixed navbar)
+- The fixed navbar is cleared globally: `main` has `padding-top: var(--nav-h)` and `html` has `scroll-padding-top`, so new sections and anchors need no offsets of their own
+- Swipeable rows (`.photo-strip`, `.reviews-scroller`) need `tabindex="0"`, `role="region"` and an `aria-label` so keyboard users can scroll them
+- Form fields have visible labels and a font size of at least 16px (smaller makes iOS zoom in)
 - Minimum touch target: 24×24px
 
 ### Progressive Enhancement
 - Core functionality must work without JavaScript
 - All forms work without JS (FormSubmit.co handles submission)
-- Mobile nav toggle is CSS-only (checkbox hack)
+- Mobile nav toggle is CSS-only (checkbox hack). The checkbox (`.nav-toggle-input`) must stay focusable; the header is duplicated in `index.html`, `gallery.html`, `privacy.html` and `bedankt.html` (the massage pages copy it from `privacy.html`)
 
 ### Git Commits
 - Do NOT add Claude references, co-author tags, or "Generated with Claude Code" to commit messages
